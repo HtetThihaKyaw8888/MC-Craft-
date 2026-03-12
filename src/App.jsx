@@ -85,18 +85,7 @@ function ScrollAnimate({ children, className = "", style = {} }) {
 }
 
 function Header({ menuOpen, toggleMenu, closeMenu }) {
-  const [logoHidden, setLogoHidden] = useState(false);
-  const lastScrollY = useRef(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const current = window.scrollY;
-      setLogoHidden(current > lastScrollY.current && current > 100);
-      lastScrollY.current = current;
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  
 
   const smoothScroll = (e, href) => {
     e.preventDefault();
@@ -109,18 +98,18 @@ function Header({ menuOpen, toggleMenu, closeMenu }) {
 
   return (
     <>
-      <header>
-        <div className="MC_logo">
-          <a href="index.html">
-            <img
-              src="img/logo_1.png"
-              alt="MC Craft Logo"
-              id="MC_Craft_logo"
-              className={logoHidden ? "nav-hidden" : ""}
-            />
-          </a>
-        </div>
-      </header>
+    <div className="MC_logo" style={{ position: "fixed", top: "28px", left: "60px", zIndex: 10000 }}>
+  <a href="index.html">
+    <img
+      src="img/logo_1.png"
+      alt="MC Craft Logo"
+      id="MC_Craft_logo"
+className=""    />
+  </a>
+</div>
+
+<header>
+</header>
 
       <div className={`burger_menu${menuOpen ? " active" : ""}`} onClick={toggleMenu}>
         <span className="bar"></span>
@@ -810,22 +799,22 @@ export default function App() {
   }, []);
 
   return (
-    <>
-      <Header menuOpen={menuOpen} toggleMenu={toggleMenu} closeMenu={closeMenu} />
-      <Hero />
-      <AboutSection />
-      <MVVSection />
-      <StrengthsSection />
-      <ShowcaseSection onCardClick={setModalKey} />
-      {modalKey && <WorksModal modalKey={modalKey} onClose={() => setModalKey(null)} />}
-      <FlowSection />
-      <ReviewsSection />
-      <CredentialsSection />
-      <FiveImagesSection />
-      <FAQSection />
-      <ContactSection />
-      <Footer />
-      <BackToTop />
-    </>
-  );
+  <>
+    <Header menuOpen={menuOpen} toggleMenu={toggleMenu} closeMenu={closeMenu} />
+    <Hero />
+    <ShowcaseSection onCardClick={setModalKey} />
+    {modalKey && <WorksModal modalKey={modalKey} onClose={() => setModalKey(null)} />}
+    <ReviewsSection />
+    <FlowSection />
+    <AboutSection />
+    <MVVSection />
+    <StrengthsSection />
+    <CredentialsSection />
+    <FiveImagesSection />
+    <FAQSection />
+    <ContactSection />
+    <Footer />
+    <BackToTop />
+  </>
+);
 }
