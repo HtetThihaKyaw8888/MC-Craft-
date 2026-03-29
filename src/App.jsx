@@ -85,8 +85,6 @@ function ScrollAnimate({ children, className = "", style = {} }) {
 }
 
 function Header({ menuOpen, toggleMenu, closeMenu }) {
-  
-
   const smoothScroll = (e, href) => {
     e.preventDefault();
     closeMenu();
@@ -98,18 +96,13 @@ function Header({ menuOpen, toggleMenu, closeMenu }) {
 
   return (
     <>
-    <div className="MC_logo" style={{ position: "fixed", top: "28px", left: "60px", zIndex: 10000 }}>
-  <a href="index.html">
-    <img
-      src="img/logo_1.png"
-      alt="MC Craft Logo"
-      id="MC_Craft_logo"
-className=""    />
-  </a>
-</div>
+      <div className="MC_logo" style={{ position: "fixed", top: "28px", left: "60px", zIndex: 10000 }}>
+        <a href="index.html">
+          <img src="img/logo_1.png" alt="MC Craft Logo" id="MC_Craft_logo" />
+        </a>
+      </div>
 
-<header>
-</header>
+      <header></header>
 
       <div className={`burger_menu${menuOpen ? " active" : ""}`} onClick={toggleMenu}>
         <span className="bar"></span>
@@ -118,7 +111,7 @@ className=""    />
       </div>
 
       <nav className={`nav${menuOpen ? " active" : ""}`}>
-        <ul className="nav_ul">
+<img src="img/logo_1.png" alt="MC Craft Logo" className="mobile-logo" style={{ position: "absolute", top: "28px", left: "20px", width: "160px", height: "auto" }} />  <ul className="nav_ul">
           {[
             { href: "#head_para", label: "MCクラフトについて" },
             { href: "#showcase_title", label: "導入事例" },
@@ -159,7 +152,6 @@ function Hero() {
               <button className="cta-button" onClick={(e) => smoothScroll(e, "#contact_header")}>今すぐ無料相談へ</button>
             </div>
           </div>
-
           <div className="hero__media">
             <div className="hero__edge hero__edge--left">
               <img src="img/left_3.png" alt="Key Visual Left Image-3" />
@@ -232,7 +224,7 @@ function MVVSection() {
     <section className="MVV-section">
       <div className="MVV">
         {items.map(({ title, text }, i) => (
-          <ScrollAnimate key={title} className={`MVV-item mvv-animate`} style={{ transitionDelay: `${i * 0.15}s` }}>
+          <ScrollAnimate key={title} className="MVV-item mvv-animate" style={{ transitionDelay: `${i * 0.15}s` }}>
             <h2>{title}</h2>
             <p>{text.split("\n").map((line, j) => <span key={j}>{line}<br /></span>)}</p>
           </ScrollAnimate>
@@ -255,7 +247,7 @@ function StrengthsSection() {
       <ScrollAnimate>
         <section className="features-container">
           <div className="features-grid">
-            {cards.map(({ title, img, text }, i) => (
+            {cards.map(({ title, img, text }) => (
               <article key={title} className="feature-card">
                 <div className="feature-card__img">
                   <div className="feature-card__imgTitle"><p>{title}</p></div>
@@ -265,7 +257,9 @@ function StrengthsSection() {
                 </div>
                 <div className="feature-card__body">
                   <p className="feature-card__bodyTxt">
-                    {text.split("\n").map((line, j) => <span key={j}>{line}{j < text.split("\n").length - 1 && <br />}</span>)}
+                    {text.split("\n").map((line, j, arr) => (
+                      <span key={j}>{line}{j < arr.length - 1 && <br />}</span>
+                    ))}
                   </p>
                 </div>
               </article>
@@ -277,19 +271,20 @@ function StrengthsSection() {
   );
 }
 
-function ShowcaseSection({ onCardClick }) {
-  const leftCards = [
-    { key: "amd", img: "img/8.jpg", alt: "AMD モビリティ", title: "AMDモビリティ株式会社", tags: ["オフィス", "受付"], desc: "大理石と光の演出で、企業の信頼感を演出。開放感のあるエントランスです。" },
-    { key: "spartan", img: "img/3.jpg", alt: "Spartan Race JPN", title: "スパルタンレース・ジャパン", tags: ["オフィス", "ラウンジ"], desc: "無骨さと温かみを融合。交流を生むバーカウンター。" },
-    { key: "implot", img: "img/1.png", alt: "Implot Agent", title: "インプロット・エージェント", tags: ["オフィス", "執務室"], desc: "生産性を高める機能的なレイアウト。落ち着いた色彩で集中しやすい執務空間に。" },
-  ];
-  const rightCards = [
-    { key: "toyouke", img: "img/2.jpg", alt: "Toyouke Stand", title: "豊受スタンド", tags: ["店舗", "和モダン"], desc: "伝統色を用いたモダンなデザイン。清潔感と温かみのある空間です。" },
-    { key: "roccoya", img: "img/4.jpg", alt: "Roccoya", title: "ろっこや着物", tags: ["店舗", "物販"], desc: "伝統美を引き立てる洗練された空間。木の什器が着物の美しさを引き立てます。" },
-    { key: "flos", img: "img/7.jpg", alt: "FLOS", title: "FLOS コンセプトスタジオ", tags: ["店舗", "照明"], desc: "イタリアを代表する照明ブランド。器具がアートのように映える空間設計です。" },
-  ];
+const LEFT_CARDS = [
+  { key: "amd", img: "img/8.jpg", alt: "AMD モビリティ", title: "AMDモビリティ株式会社", tags: ["オフィス", "受付"], desc: "大理石と光の演出で、企業の信頼感を演出。開放感のあるエントランスです。" },
+  { key: "spartan", img: "img/3.jpg", alt: "Spartan Race JPN", title: "スパルタンレース・ジャパン", tags: ["オフィス", "ラウンジ"], desc: "無骨さと温かみを融合。交流を生むバーカウンター。" },
+  { key: "implot", img: "img/1.png", alt: "Implot Agent", title: "インプロット・エージェント", tags: ["オフィス", "執務室"], desc: "生産性を高める機能的なレイアウト。落ち着いた色彩で集中しやすい執務空間に。" },
+];
 
-  const ProjectCard = ({ cardKey, img, alt, title, tags, desc }) => (
+const RIGHT_CARDS = [
+  { key: "toyouke", img: "img/2.jpg", alt: "Toyouke Stand", title: "豊受スタンド", tags: ["店舗", "和モダン"], desc: "伝統色を用いたモダンなデザイン。清潔感と温かみのある空間です。" },
+  { key: "roccoya", img: "img/4.jpg", alt: "Roccoya", title: "ろっこや着物", tags: ["店舗", "物販"], desc: "伝統美を引き立てる洗練された空間。木の什器が着物の美しさを引き立てます。" },
+  { key: "flos", img: "img/7.jpg", alt: "FLOS", title: "FLOS コンセプトスタジオ", tags: ["店舗", "照明"], desc: "イタリアを代表する照明ブランド。器具がアートのように映える空間設計です。" },
+];
+
+function ProjectCard({ cardKey, img, alt, title, tags, desc, onCardClick }) {
+  return (
     <ScrollAnimate>
       <div className="project-card" data-key={cardKey} onClick={() => onCardClick(cardKey)}>
         <img src={img} alt={alt} />
@@ -309,7 +304,9 @@ function ShowcaseSection({ onCardClick }) {
       </div>
     </ScrollAnimate>
   );
+}
 
+function ShowcaseSection({ onCardClick }) {
   return (
     <>
       <ScrollAnimate>
@@ -319,10 +316,10 @@ function ShowcaseSection({ onCardClick }) {
       <section className="works-section" id="showcase">
         <div className="works-grid">
           <div className="works-column left-col">
-            {leftCards.map((c) => <ProjectCard key={c.key} cardKey={c.key} {...c} />)}
+            {LEFT_CARDS.map((c) => <ProjectCard key={c.key} cardKey={c.key} {...c} onCardClick={onCardClick} />)}
           </div>
           <div className="works-column right-col">
-            {rightCards.map((c) => <ProjectCard key={c.key} cardKey={c.key} {...c} />)}
+            {RIGHT_CARDS.map((c) => <ProjectCard key={c.key} cardKey={c.key} {...c} onCardClick={onCardClick} />)}
           </div>
         </div>
       </section>
@@ -331,7 +328,7 @@ function ShowcaseSection({ onCardClick }) {
 }
 
 function WorksModal({ modalKey, onClose }) {
-  const d = modalKey ? MODAL_DATA[modalKey] : null;
+  const d = MODAL_DATA[modalKey];
 
   const handleCtaClick = (e) => {
     e.preventDefault();
@@ -353,52 +350,57 @@ function WorksModal({ modalKey, onClose }) {
     return () => document.body.classList.remove("modal-open");
   }, [modalKey]);
 
-  if (!d) return null;
-
   return (
-    <div className="works-modal is-open" id="worksModal" aria-hidden="false">
+    <div
+      className="works-modal is-open"
+      id="worksModal"
+      style={{ display: modalKey ? "block" : "none" }}
+      aria-hidden={!modalKey}
+    >
       <div className="works-modal__backdrop" onClick={onClose}></div>
-      <div className="works-modal__panel" role="dialog" aria-modal="true" aria-label="導入事例の詳細">
-        <button className="works-modal__close" type="button" aria-label="閉じる" onClick={onClose}>×</button>
-        <div className="works-modal__grid">
-          <div className="works-modal__left">
-            <div className="works-modal__media">
-              <img src={d.img} alt={d.alt || d.title} />
-            </div>
-            <div className="works-modal__meta">
-              <div className="works-modal__metaMain">
-                <h2 className="works-modal__title">{d.title}</h2>
-                <div className="works-modal__tags">
-                  {d.tags.map((t) => <span key={t} className="tag-pill">{t}</span>)}
+      {d && (
+        <div className="works-modal__panel" role="dialog" aria-modal="true" aria-label="導入事例の詳細">
+          <button className="works-modal__close" type="button" aria-label="閉じる" onClick={onClose}>×</button>
+          <div className="works-modal__grid">
+            <div className="works-modal__left">
+              <div className="works-modal__media">
+                <img src={d.img} alt={d.alt || d.title} />
+              </div>
+              <div className="works-modal__meta">
+                <div className="works-modal__metaMain">
+                  <h2 className="works-modal__title">{d.title}</h2>
+                  <div className="works-modal__tags">
+                    {d.tags.map((t) => <span key={t} className="tag-pill">{t}</span>)}
+                  </div>
+                </div>
+                <div className="works-modal__metaSide">
+                  <div className="works-modal__metaLabel">期間</div>
+                  <p className="works-modal__metaText">{d.period}</p>
                 </div>
               </div>
-              <div className="works-modal__metaSide">
-                <div className="works-modal__metaLabel">期間</div>
-                <p className="works-modal__metaText">{d.period}</p>
+            </div>
+            <div className="works-modal__right">
+              <div className="works-modal__section">
+                <h3 className="works-modal__h">ご要望・課題</h3>
+                <p className="works-modal__p">{d.needs}</p>
               </div>
+              <div className="works-modal__section">
+                <h3 className="works-modal__h">設計・施工のポイント</h3>
+                <ul className="works-modal__list">
+                  {d.points.map((p, i) => <li key={i}>{p}</li>)}
+                </ul>
+              </div>
+              <div className="works-modal__section">
+                <h3 className="works-modal__h">完成後の変化</h3>
+                <p className="works-modal__p">{d.result}</p>
+              </div>
+              <a className="works-modal__cta" href="#contact_header" onClick={handleCtaClick}>
+                <span>無料相談へ</span>
+              </a>
             </div>
-          </div>
-          <div className="works-modal__right">
-            <div className="works-modal__section">
-              <h3 className="works-modal__h">ご要望・課題</h3>
-              <p className="works-modal__p">{d.needs}</p>
-            </div>
-            <div className="works-modal__section">
-              <h3 className="works-modal__h">設計・施工のポイント</h3>
-              <ul className="works-modal__list">
-                {d.points.map((p, i) => <li key={i}>{p}</li>)}
-              </ul>
-            </div>
-            <div className="works-modal__section">
-              <h3 className="works-modal__h">完成後の変化</h3>
-              <p className="works-modal__p">{d.result}</p>
-            </div>
-            <a className="works-modal__cta" href="#contact_header" onClick={handleCtaClick}>
-              <span>無料相談へ</span>
-            </a>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
@@ -540,11 +542,9 @@ function CredentialsSection() {
         <img src="img/security_action_1.png" alt="Security Action" />
         <h2>セキュリティアクション</h2>
         <p>基本的なセキュリティ対策を<br className="tablet_break" />実施しています。</p>
-
         <img src="img/iso.png" alt="ISO 27001" className="iso" />
         <h2>ISO 27001 認証</h2>
         <p>お客様の情報を安全に守ります。</p>
-
         <img src="img/SDG_1.png" alt="SDGs" />
         <h2>SDGs への取り組み</h2>
         <p>持続可能な活動に<br className="tablet_break" />取り組んでいます。</p>
@@ -556,8 +556,8 @@ function CredentialsSection() {
 function FiveImagesSection() {
   return (
     <div className="five_images">
-      <h3 className="main-heading scroll-animate">あなたの理想を、<br className="mobile_break" />確かな技術で形に</h3>
-      <p className="sub-heading scroll-animate">空間づくりを、デザインから施工まで<br className="mobile_break" />一貫してサポートします</p>
+      <h3 className="main-heading">あなたの理想を、<br className="mobile_break" />確かな技術で形に</h3>
+      <p className="sub-heading">空間づくりを、デザインから施工まで<br className="mobile_break" />一貫してサポートします</p>
       <ScrollAnimate className="gallery-container">
         <img src="img/5_1.png" alt="木材を基調とした店舗内装" className="gallery-image five_one" />
         <img src="img/5_2.png" alt="モダンな店舗内装と商品陳列" className="gallery-image five_two" />
@@ -571,6 +571,8 @@ function FiveImagesSection() {
 
 function FAQSection() {
   const [openId, setOpenId] = useState(null);
+  const answerRefs = useRef({});
+
   const faqs = [
     { id: 1, q: "オフィスの雰囲気を変えたいけど、どこから始めればいいですか？", a: "まずは今の悩みや理想を聞いて、一緒にレイアウトや色を決めます。" },
     { id: 2, q: "お店のデザインを変える時、店を閉める必要がありますか？", a: "スケジュールや広さに合わせて、店を開けたまま工事をすることも可能です。" },
@@ -579,11 +581,7 @@ function FAQSection() {
     { id: 5, q: "予算が少ないですが、相談してもいいですか？", a: "もちろんです。予算の中で一番いいデザインを提案します。" },
   ];
 
-  const answerRefs = useRef({});
-
-  const toggle = (id) => {
-    setOpenId((prev) => (prev === id ? null : id));
-  };
+  const toggle = (id) => setOpenId((prev) => (prev === id ? null : id));
 
   return (
     <>
@@ -600,11 +598,7 @@ function FAQSection() {
               return (
                 <ScrollAnimate key={id}>
                   <div className={`faq${isOpen ? " active" : ""}`} role="region" aria-expanded={isOpen}>
-                    <button
-                      className="faq-question-container"
-                      role="button"
-                      onClick={() => toggle(id)}
-                    >
+                    <button className="faq-question-container" onClick={() => toggle(id)}>
                       <span className="opening"><i className="fa-solid fa-angle-down"></i></span>
                       <span className="text-blk faq-questions">{q}</span>
                     </button>
@@ -630,21 +624,18 @@ function ContactSection() {
   const [form, setForm] = useState({ project: "office", company: "", name: "", tel1: "", tel2: "", tel3: "", email: "", content: "" });
 
   const handleChange = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-  };
+  const handleSubmit = (e) => e.preventDefault();
 
   return (
     <>
-      <ScrollAnimate className="contact_header" id="contact_header">
+      <div id="contact_header">
+  <ScrollAnimate className="contact_header">
         <h2>お問い合わせフォーム</h2>
         <h3>お見積り・ご相談など、下記フォームより<br className="mobile_break" />お気軽にお問い合わせください</h3>
       </ScrollAnimate>
       <ScrollAnimate className="contact">
         <form id="consultation-form" onSubmit={handleSubmit}>
           <h2>ご相談フォーム</h2>
-
           <div className="grid-row">
             <div className="grid-label">
               <span className="badge">必須</span>
@@ -655,7 +646,6 @@ function ContactSection() {
               <label className="radio-stack"><input type="radio" name="project" value="store" checked={form.project === "store"} onChange={handleChange} />店舗内装</label>
             </div>
           </div>
-
           <div className="grid-row">
             <div className="grid-label">
               <span className="badge">必須</span>
@@ -665,7 +655,6 @@ function ContactSection() {
               <input type="text" name="company" placeholder="会社名を入力してください。" value={form.company} onChange={handleChange} required />
             </div>
           </div>
-
           <div className="grid-row">
             <div className="grid-label">
               <span className="badge-spacer"></span>
@@ -675,7 +664,6 @@ function ContactSection() {
               <input type="text" name="name" placeholder="名前を入力してください。" value={form.name} onChange={handleChange} />
             </div>
           </div>
-
           <div className="grid-row">
             <div className="grid-label">
               <span className="badge">必須</span>
@@ -689,7 +677,6 @@ function ContactSection() {
               <input type="tel" name="tel3" maxLength="4" value={form.tel3} onChange={handleChange} required />
             </div>
           </div>
-
           <div className="grid-row">
             <div className="grid-label">
               <span className="badge">必須</span>
@@ -699,7 +686,6 @@ function ContactSection() {
               <input type="email" name="email" placeholder="メールアドレスを入力してください。" value={form.email} onChange={handleChange} required />
             </div>
           </div>
-
           <div className="grid-row no-border">
             <div className="grid-label">
               <span className="badge">必須</span>
@@ -709,12 +695,12 @@ function ContactSection() {
               <textarea name="content" rows="6" placeholder="お問い合わせ内容をお書きください。" value={form.content} onChange={handleChange} required></textarea>
             </div>
           </div>
-
           <div className="submit-button-area">
             <button type="submit">送信する</button>
           </div>
         </form>
       </ScrollAnimate>
+</div>
     </>
   );
 }
@@ -799,22 +785,22 @@ export default function App() {
   }, []);
 
   return (
-  <>
-    <Header menuOpen={menuOpen} toggleMenu={toggleMenu} closeMenu={closeMenu} />
-    <Hero />
-    <ShowcaseSection onCardClick={setModalKey} />
-    {modalKey && <WorksModal modalKey={modalKey} onClose={() => setModalKey(null)} />}
-    <ReviewsSection />
-    <FlowSection />
-    <AboutSection />
-    <MVVSection />
-    <StrengthsSection />
-    <CredentialsSection />
-    <FiveImagesSection />
-    <FAQSection />
-    <ContactSection />
-    <Footer />
-    <BackToTop />
-  </>
-);
+    <>
+      <Header menuOpen={menuOpen} toggleMenu={toggleMenu} closeMenu={closeMenu} />
+      <Hero />
+      <ShowcaseSection onCardClick={setModalKey} />
+      <WorksModal modalKey={modalKey} onClose={() => setModalKey(null)} />
+      <ReviewsSection />
+      <FlowSection />
+      <AboutSection />
+      <MVVSection />
+      <StrengthsSection />
+      <CredentialsSection />
+      <FiveImagesSection />
+      <FAQSection />
+      <ContactSection />
+      <Footer />
+      <BackToTop />
+    </>
+  );
 }
